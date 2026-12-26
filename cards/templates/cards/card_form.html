@@ -1,0 +1,29 @@
+<!-- cards/templates/cards/card_form.html -->
+
+{% extends "cards/base.html" %}
+
+{% block content %}
+{% if card %}
+    <h2>🖋 Edit Card</h2>
+{% else %}
+    <h2>📝 Create New Card</h2>
+{% endif %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.media }}
+    {{ form.as_p }}
+
+    {% if form.duplicate_found %}
+        <p><strong>⚠️ This answer already exists!</strong></p>
+        <button type="submit" name="confirm_duplicate" value="1">
+            Save Anyway
+        </button>
+    {% else %}
+        <input type="submit" value="Save Card">
+    {% endif %}
+</form>
+
+<a href="{% url 'card-list' %}">
+    Cancel
+</a>
+{% endblock %}

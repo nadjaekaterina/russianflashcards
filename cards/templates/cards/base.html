@@ -1,0 +1,82 @@
+<!-- cards/templates/cards/base.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Flashcards</title>
+    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+</head>
+
+<style>
+    /* Custom CSS */
+
+    :root {
+        --accent: #ebbebc;
+        --accent-bg: white;
+        --bg: #fff;
+        --marked: #7d9afa;
+        --text: #212121;
+        --text-light: #585858;
+        --border: #d8dae1;
+        --code: #1b31d8;
+        --preformatted: #444;
+    }
+
+    article {
+        background-color: var(--marked);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 1em;
+        margin: 1em 0;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    h2, h4 {
+        margin-top: 0;
+    }
+
+    hr {
+        background: var(--accent);
+        border-color: var(--accent);
+    }
+
+    button,
+    a[role="button"] {
+        color: white;
+        text-decoration: none;
+        margin-right: 10px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+    }
+</style>
+
+<body>
+<header>
+    <h1>Russian Flashcards</h1>
+
+    {% include "cards/navigation.html" %}
+
+    <form action="{% url 'card-search' %}" method="get" role="search">
+        <input
+            type="search"
+            name="q"
+            placeholder="🔍 Search questions and answers..."
+            value="{{ request.GET.q|default:'' }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+</header>
+    <main>
+        {% block content %}
+            <h2>Welcome to your Flashcards app!</h2>
+        {% endblock content %}
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+
+{% extends "cards/base.html" %}
+{% load humanize %}
+
+{% block content %}
+
+<h2>🔍 Search Results</h2>
+
+{% if query %}
+
+    <p>Results for: <strong>{{ query }}</strong></p>
+
+    {% if card_list %}
+        <p>{{ card_list|length }} matching card(s) found.</p>
+
+        {% for card in card_list %}
+            {% ifchanged card.box %}
+                <h3>{{ card.box|ordinal }} Box</h3>
+            {% endifchanged %}
+
+            {% include "cards/card.html" %}
+        {% endfor %}
+
+    {% else %}
+        <p>No matching flashcards found.</p>
+    {% endif %}
+
+{% else %}
+    <p>Enter a word or phrase to search your flashcards.</p>
+{% endif %}
+
+{% endblock content %}
