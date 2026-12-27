@@ -1,12 +1,10 @@
-<!-- cards/templates/cards/card_form.html -->
-
 {% extends "cards/base.html" %}
 
 {% block content %}
 {% if card %}
-    <h2>🖋 Edit Card</h2>
+    <h2>🖋 Редактировать карточку</h2>
 {% else %}
-    <h2>📝 Create New Card</h2>
+    <h2>📝 Создать новую карточку</h2>
 {% endif %}
 <form method="post">
     {% csrf_token %}
@@ -14,16 +12,16 @@
     {{ form.as_p }}
 
     {% if form.duplicate_found %}
-        <p><strong>⚠️ This answer already exists!</strong></p>
+        <p><strong>⚠️ Такой ответ уже существует!</strong></p>
         <button type="submit" name="confirm_duplicate" value="1">
-            Save Anyway
+            Всё равно сохранить
         </button>
     {% else %}
-        <input type="submit" value="Save Card">
+        <input type="submit" value="Сохранить карточку">
     {% endif %}
 </form>
 
 <a href="{% url 'card-list' %}">
-    Cancel
+    Отмена
 </a>
 {% endblock %}

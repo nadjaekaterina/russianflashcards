@@ -1,19 +1,17 @@
-<!-- templates/cards/card.html -->
-
 <article>
     <h4>{{ card.question|safe }}</h4>
     {% if not check_card %}
         <p>{{ card.answer|safe }}</p>
         <hr>
         <a href="{% url 'card-update' card.id %}" role="button">
-            🖋 Edit Card
+            🖋 Редактировать
         </a>
         <a href="{% url 'card-delete' card.id %}" role="button">
-            🗑️ Delete Card
+            🗑️ Удалить
         </a>
     {% else %}
         <details>
-            <summary>Reveal Answer</summary>
+            <summary>Показать ответ</summary>
             <p>{{ card.answer|safe }}</p>
         </details>
         <hr>
@@ -21,10 +19,10 @@
         {% include "cards/card_check_form.html" with solved=False %}
         <hr>
         <a href="{% url 'card-update' card.id %}" role="button">
-            🖋 Edit Card
+            🖋 Редактировать
         </a>
         <a href="{% url 'card-delete' card.id %}" role="button">
-            🗑️ Delete Card
+            🗑️ Удалить
         </a>
     {% endif %}
 </article>

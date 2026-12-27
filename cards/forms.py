@@ -65,7 +65,7 @@ class CardForm(forms.ModelForm):
 
                 if self.data.get("confirm_duplicate") != "1":
                     raise forms.ValidationError(
-                        "This answer already exists in another flashcard!"
+                        "Такой ответ уже существует в другой карточке!"
                     )
 
                 break

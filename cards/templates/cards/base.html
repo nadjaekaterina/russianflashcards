@@ -1,10 +1,8 @@
-<!-- cards/templates/cards/base.html -->
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
-    <title>Flashcards</title>
+    <title>Карточки</title>
     <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
 </head>
 
@@ -58,7 +56,7 @@
 
 <body>
 <header>
-    <h1>Russian Flashcards</h1>
+    <h1>Карточки для изучения русского языка</h1>
 
     {% include "cards/navigation.html" %}
 
@@ -66,15 +64,15 @@
         <input
             type="search"
             name="q"
-            placeholder="🔍 Search questions and answers..."
+            placeholder="🔍 Поиск по вопросам и ответам..."
             value="{{ request.GET.q|default:'' }}"
         >
-        <button type="submit">Search</button>
+        <button type="submit">Найти</button>
     </form>
 </header>
     <main>
         {% block content %}
-            <h2>Welcome to your Flashcards app!</h2>
+            <h2>Добро пожаловать в приложение с карточками!</h2>
         {% endblock content %}
     </main>
 </body>
